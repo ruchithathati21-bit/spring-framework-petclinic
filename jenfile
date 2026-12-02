@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('collecting code from githyb') {
+            steps {
+                git branch: 'main', url: 'https://github.com/ruchithathati21-bit/spring-framework-petclinic.git'
+            }
+        }
+       stage('compile the  code ') {
+            steps {
+               sh 'mvn compile'
+            }
+        }  
+      stage('test the  code ') {
+            steps {
+               sh 'mvn test'
+            }
+        }    
+     stage('build the  code ') {
+            steps {
+               sh 'mvn package'
+            }
+        }        
+    }
+}
