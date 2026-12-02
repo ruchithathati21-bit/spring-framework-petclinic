@@ -28,8 +28,10 @@ pipeline {
       }
         post{
           success{
+             mail bcc: '', body: 'this is to inform that build is success', cc: 'tsailakshmiprasanna89@gmail.com', from: '', replyTo: '', subject: 'build success', to: 'ruchithathati2121@gmail.com'
           }
           failure{
+             mail bcc: '', body: 'this is to inform that build is failed', cc: 'tsailakshmiprasanna89@gmail.com', from: '', replyTo: '', subject: 'build  failure', to: 'ruchithathati2121@gmail.com'
           }
     }
 }
